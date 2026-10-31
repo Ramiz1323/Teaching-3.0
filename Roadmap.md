@@ -17,36 +17,6 @@
 
 ---
 
-## 🗺️ Master Curriculum Flowchart
-
-```mermaid
-flowchart TD
-    classDef foundations fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
-    classDef networking fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;
-    classDef backend fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100;
-    classDef security fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f;
-    classDef enterprise fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
-    classDef realtime fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40;
-    classDef ai fill:#fff8e1,stroke:#ffa000,stroke-width:2px,color:#ff6f00;
-    classDef devops fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#263238;
-
-    P1["📘 Phase 01: JavaScript & Web Core (Topics 1-12)"]:::foundations
-    P2["🌐 Phase 02: Networking, Servers & VPS (Topics 13-24)"]:::networking
-    P3["⚙️ Phase 03: Backend, MongoDB & REST (Topics 26-38)"]:::backend
-    P4["🛡️ Phase 04: Auth, JWT, Nginx & PM2 (Topics 39-50)"]:::security
-    P5["🚀 Phase 05: Enterprise Hardening & Redis (Topics 51-61)"]:::enterprise
-    P6["🔄 Phase 06: Redux Toolkit & Git Mastery (Topics 62-68)"]:::foundations
-    P7["⚡ Phase 07: Real-Time Systems & Socket.IO (Topics 69-94)"]:::realtime
-    P8["🧠 Phase 08: GenAI, LLMs, LangChain & RAG (Topics 95-114)"]:::ai
-    P9["💎 Phase 09: TypeScript, LangGraph & Payments (Topics 115-125)"]:::ai
-    P10["🐳 Phase 10: Docker, AWS & Microservices (Topics 126-147)"]:::devops
-    P11["🔮 Phase 11: Sandboxes, Next.js 15, MCP & Web3 (Topics 148-157)"]:::enterprise
-
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8 --> P9 --> P10 --> P11
-```
-
----
-
 ## 📑 Fast Navigation & Phase Matrix
 
 | Phase | Core Domain | Level | Milestone Capstone | Topic Range |
