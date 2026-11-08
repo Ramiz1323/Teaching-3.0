@@ -88,3 +88,73 @@
 // console.log(square(10));
 // console.log(square(5));
 
+// function once(fn) {
+//     let executed = false;
+//     let result;
+
+//     return function (...args) {
+//         if (!executed) {
+//             result = fn.apply(this, args);
+//             executed = true
+//         }
+
+//         return result
+//     }
+// }
+
+// const initialize = once(() => {
+//     console.log("Application Initialized");
+//     return "SUCCESS";
+// });
+
+// initialize();
+// initialize();
+// initialize();
+
+// function debounce(fn, delay) {
+//     let timer;
+
+//     return function (...args) {
+//         clearTimeout(timer);
+
+//         timer = setTimeout(() => {
+//             fn.apply(this, args)
+//         }, delay)
+//     }
+// }
+
+// const search = debounce((query) => {
+//     console.log("Searching:", query);
+// }, 500);
+
+// search("J");
+// search("Ja");
+// search("Java");
+// search("JavaScript");
+
+// const employees = [
+//     { name: "Amit", department: "IT" },
+//     { name: "Rahul", department: "HR" },
+//     { name: "Priya", department: "IT" },
+//     { name: "Neha", department: "Finance" },
+//     { name: "Rohan", department: "HR" }
+// ];
+
+// function groupBy(array, key) {
+//     const result = {};
+
+//     for (const item in array) {
+//         const groupName = item[key];
+
+//         if (!Object.hasOwn(result, groupName)) {
+//             result[groupName] = []
+//         }
+
+//         result[groupName].push(item)
+//     }
+
+// }
+
+// groupBy(employees, "department");
+
+
