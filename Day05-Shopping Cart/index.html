@@ -1,45 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopping Cart System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h1>Shopping Cart</h1>
+    <main class="container">
+        <h1>Shopping Cart</h1>
 
-    <h2>Add Product</h2>
-    <input type="number" id="productId" placeholder="Product ID" min="1">
-    <input type="text" id="productName" placeholder="Product Name">
-    <input type="number" id="productPrice" placeholder="Product Price" min="0.01" step="0.01">
-    <input type="number" id="productQuantity" placeholder="Quantity" min="1" step="1" value="1">
-    <button id="addProductBtn">Add Product</button>
+        <section class="card">
+            <h2>Add Product</h2>
+            <div class="form-grid">
+                <input type="number" id="productId" placeholder="Product ID" min="1">
+                <input type="text" id="productName" placeholder="Product Name">
+                <input type="number" id="productPrice" placeholder="Product Price" min="0.01" step="0.01">
+                <input type="number" id="productQuantity" placeholder="Quantity" min="1" step="1" value="1">
+                <button id="addProductBtn" class="full">Add Product</button>
+            </div>
+        </section>
 
-    <h2>Update Quantity</h2>
-    <input type="number" id="updateProductId" placeholder="Product ID" min="1">
-    <input type="updateQuantity" placeholder="New Quantity" min="1" step="1">
-    <button id="updateQuantityBtn"> Update Quantity</button>
+        <section class="card">
+            <h2>Update Quantity</h2>
+            <div class="form-grid">
+                <input type="number" id="updateProductId" placeholder="Product ID" min="1">
+                <input type="number" id="updateQuantity" placeholder="New Quantity" min="1" step="1">
+                <button id="updateQuantityBtn" class="full">Update Quantity</button>
+            </div>
+        </section>
 
-    <h2>Remove Product</h2>
-    <input type="number" id="removeProductId" placeholder="Product ID" min="1">
-    <button id="removeProductBtn">Remove Product</button>
+        <section class="card">
+            <h2>Remove Product</h2>
+            <div class="form-grid single">
+                <input type="number" id="removeProductId" placeholder="Product ID" min="1">
+                <button id="removeProductBtn" class="danger">Remove Product</button>
+            </div>
+        </section>
 
-    <h2>Cart Items</h2>
-    <button id="getCartBtn">Get Cart Items</button>
-    <ul id="cartItems"></ul>
+        <section class="card">
+            <h2>Cart Items</h2>
+            <button id="getCartBtn" class="secondary">Get Cart Items</button>
+            <ul id="cartItems"></ul>
+        </section>
 
-    <h2>Cart Total</h2>
-    <button id="getTotalBtn">Calculate Total</button>
+        <section class="card">
+            <h2>Cart Total</h2>
+            <button id="getTotalBtn" class="secondary">Calculate Total</button>
+            <p id="cartTotal">Total: ₹0.00</p>
+        </section>
 
-    <p id="cartTotal">Total: ₹0.00</p>
+        <section class="card">
+            <h2>Clear cart</h2>
+            <button id="clearCartBtn" class="danger">Clear Cart</button>
+        </section>
 
-    <h2>Clear cart</h2>
-    <button id="clearCartBtn">Clear Cart</button>
+        <p id="message" aria-live="polite"></p>
+    </main>
 
-    <p id="message" aria-live="polite"></p>
     <script src="script.js" defer></script>
 </body>
-
 </html>

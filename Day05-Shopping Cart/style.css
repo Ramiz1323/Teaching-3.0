@@ -1,0 +1,181 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #000000;
+  --surface: #0c0c0e;
+  --surface-2: #141417;
+  --border: #25252b;
+  --border-strong: #3a3a43;
+  --text: #f2f2f4;
+  --text-muted: #85858f;
+  --accent: #4f8cff;
+  --accent-hover: #6f9fff;
+  --danger: #ff5c5c;
+  --danger-bg: rgba(255, 92, 92, 0.12);
+  --success: #3ddc97;
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 48px 20px 80px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  margin-bottom: 18px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* ---------- Form layout ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-grid.single { grid-template-columns: 1fr auto; }
+.form-grid .full { grid-column: 1 / -1; }
+
+/* ---------- Inputs ---------- */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input::placeholder { color: var(--text-muted); opacity: 1; }
+input:hover { border-color: var(--border-strong); }
+
+input:focus {
+  outline: none;
+  background: #19191d;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.25);
+}
+
+input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- Buttons ---------- */
+button {
+  padding: 12px 22px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
+}
+
+button:hover { background: var(--accent-hover); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+
+button.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+button.secondary:hover { background: #1e1e23; border-color: #54545f; }
+
+button.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: rgba(255, 92, 92, 0.35);
+}
+button.danger:hover { background: var(--danger); color: #000; }
+
+/* ---------- Cart list ---------- */
+#cartItems {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#cartItems:empty { display: none; }
+
+#cartItems li {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+#cartItems li:last-child { border-bottom: 0; }
+#cartItems li:hover { background: #1b1b20; }
+
+/* ---------- Total ---------- */
+#cartTotal {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Message ---------- */
+#message {
+  min-height: 1.5em;
+  margin: 24px 0 0;
+  color: var(--success);
+  font-weight: 500;
+}
+
+#message.error { color: var(--danger); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 559px) {
+  body { padding: 28px 14px 64px; }
+  .card { padding: 18px; }
+  .form-grid, .form-grid.single { grid-template-columns: 1fr; }
+  button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
