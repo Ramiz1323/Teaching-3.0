@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Hover Effect */
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Active / Click Effect */
+        button:active {
+            background-color: #1e40af;
+            transform: translateY(0) scale(0.97);
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Keyboard Focus */
+        button:focus-visible {
+            outline: 3px solid rgba(59, 130, 246, 0.4);
+            outline-offset: 3px;
+        }
+
+        body {
+            height: 100vh;
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2px;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .box {
+            border: 1px solid white;
+            height: 500px;
+            width: 500px;
+            background-color: rgb(217, 14, 12);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+    <button class="btn">Click me</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
