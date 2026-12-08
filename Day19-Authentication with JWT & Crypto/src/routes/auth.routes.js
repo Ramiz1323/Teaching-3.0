@@ -12,4 +12,9 @@ authRouter.post("/register", registerController)
  */
 authRouter.post("/login", loginController)
 
+/**
+ * GET - /api/auth/check
+ */
+// authRouter.get("/check", checkController)
+
 module.exports = authRouter
