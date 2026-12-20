@@ -1,0 +1,32 @@
+const imageModel = require("../models/image.model");
+const imageRouter = require("express").Router();
+const ImageKit = require('@imagekit/nodejs');
+const { toFile } = require('@imagekit/nodejs');
+const multer = require("multer");
+
+const upload = multer({ storage: multer.memoryStorage() })
+
+const imagekit = new ImageKit({
+    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+});
+
+imageRouter.post('/upload', upload.single("image"), async (req, res) => {
+    const { caption } = req.body;
+
+    const file = await imagekit.files.upload({
+        file: await toFile(Buffer.from(req.file.buffer), 'file'),
+        fileName: 'test',
+    });
+
+    const post = await imageModel.create({
+        caption,
+        imgUrl: file.url
+    })
+
+    res.status(201).json({
+        message: "Image uploaded successfully",
+        post
+    })
+})
+
+module.exports = imageRouter;
