@@ -2,20 +2,22 @@ const { createPostController, getPostController, getPostDetailsController } = re
 const postRouter = require("express").Router();
 const multer = require("multer");
 const upload = multer({ storage: multer.memoryStorage() })
+const identifyUser = require("../middlewares/auth.middleware.js")
 
 /**
  * POST - /api/posts
+ * Create a post
  */
-postRouter.post("/", upload.single("image"), createPostController);
+postRouter.post("/", upload.single("image"), identifyUser,  createPostController);
 
 /**
  * GET - /api/posts
  */
-postRouter.get("/", getPostController)
+postRouter.get("/", identifyUser, getPostController)
 
 /**
  * GET -/api/posts/details/:postId
  */
-postRouter.get("/details/:postId", getPostDetailsController)
+postRouter.get("/details/:postId", identifyUser, getPostDetailsController)
 
 module.exports = postRouter;
