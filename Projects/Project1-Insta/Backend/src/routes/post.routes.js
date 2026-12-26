@@ -25,4 +25,7 @@ postRouter.get("/details/:postId", identifyUser, getPostDetailsController)
  */
 postRouter.post("/like/:postId", identifyUser, likePostController)
 
+
+// postRouter.post("/unlike/:postId", )
+
 module.exports = postRouter;
