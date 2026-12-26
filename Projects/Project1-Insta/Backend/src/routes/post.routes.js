@@ -1,4 +1,4 @@
-const { createPostController, getPostController, getPostDetailsController } = require("../controllers/post.controller");
+const { createPostController, getPostController, getPostDetailsController, likePostController } = require("../controllers/post.controller");
 const postRouter = require("express").Router();
 const multer = require("multer");
 const upload = multer({ storage: multer.memoryStorage() })
@@ -19,5 +19,10 @@ postRouter.get("/", identifyUser, getPostController)
  * GET -/api/posts/details/:postId
  */
 postRouter.get("/details/:postId", identifyUser, getPostDetailsController)
+
+/**
+ * POST - /api/posts/like/:postId
+ */
+postRouter.post("/like/:postId", identifyUser, likePostController)
 
 module.exports = postRouter;
