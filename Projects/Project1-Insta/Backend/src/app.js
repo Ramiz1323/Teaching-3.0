@@ -2,6 +2,7 @@ const express = require("express");
 const authRouter = require("./routes/auth.routes");
 const postRouter = require("./routes/post.routes");
 const userRouter = require("./routes/user.routes")
+const reelRouter = require("./routes/reel.routes")
 const cookieParser = require("cookie-parser")
 const app = express();
 
@@ -18,5 +19,6 @@ app.get('/api/health', (req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/posts", postRouter);
 app.use("/api/users", userRouter);
+app.use("/api/reels", reelRouter);
 
 module.exports = app;
