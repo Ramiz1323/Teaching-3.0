@@ -1,25 +1,35 @@
 import React, { useState } from 'react'
 
 const App = () => {
-  const [user, setUser] = useState({
-    name: 'Arav',
-    age: 21,
-    city: "Bhopal"
+  // const [email, setEmail] = useState('')
+  // const [password, setPassword] = useState('')
+  const [form, setForm] = useState({
+    email: '',
+    password: ''
   })
-  console.log(user)
 
-  const update = () => {
-    setUser((prev) => ({...prev, age: prev.age + 1}));
-    console.log(user)
+  function handleChange(e) {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+
+    // console.log(`${e.target.name} : ${e.target.value}`)
   }
-
   return (
-    <div>
-      <h1>Name: {user.name}</h1>
-      <h1>Age: {user.age}</h1>
-      <h1>City: {user.city}</h1>
-      <button onClick={update} className='bg-red-600 rounded p-1.5'>Increase</button>
-    </div>
+    <form className='border p-3'>
+      <input
+        name="email"
+        value={form.email}
+        placeholder='Email'
+        onChange={handleChange}
+      />
+      <input
+        name="password"
+        // type='password'
+        value={form.password}
+        placeholder='Password'
+        onChange={handleChange}
+      />
+    </form>
   )
 }
 
